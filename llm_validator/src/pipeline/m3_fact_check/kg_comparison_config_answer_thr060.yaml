@@ -1,0 +1,8 @@
+source_triples_dir: "data/kg_extraction_gpt"
+matched_triples_dir: "data/paper_v2_out_kg_emb_thr060"
+human_eval_file: "src/pipeline/m3_fact_check/human_eval.csv"
+output_dir: "results/scores_averitec_thr060/answer"
+topics: "0-1200"
+llm_name: "gpt-4.1"
+max_triples: 140
+filter_relevant_triples_by_nli: false

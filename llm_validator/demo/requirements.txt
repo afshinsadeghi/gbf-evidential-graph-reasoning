@@ -1,0 +1,5 @@
+flask>=3.0
+# Everything else is inherited from the project's own environment
+# (openai, dotenv, etc. — required by src/pipeline/*.  Install with
+#  `pip install -e .` from the repo root, or use whatever env you
+#  already run the paper's experiments in.)

@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-validator"
+version = "0.1.0"
+description = "KG based LLM validation pipeline for fact-checking and validation with knowledge graph extraction and reasoning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+    {name = "IAIS", email = "asadeghi@iais.fraunhofer.de"}
+]
+keywords = ["llm", "validation", "knowledge-graph", "fact-checking", "nlp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "pandas==2.3.0",
+    "numpy==1.26.4",
+    "ijson==3.3.0",
+    "requests",
+    "pyyaml",
+    "python-dotenv",
+    "openai",
+    "tiktoken",
+    "networkx",
+    "steinernet>=0.2.0",
+    "sentence-transformers",
+    "transformers",
+    "torch",
+    "faiss-cpu",
+    "llama-index",
+    "llama-index-retrievers-bm25",
+    "matplotlib",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+demo = [
+    "flask",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "flake8",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning"
+Repository = "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning"
+Issues = "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning/issues"
+Dataset = "https://huggingface.co/datasets/afshinsadeghi/gbf-evidential-graph-reasoning-kgs"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311',  'py312']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.uv]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

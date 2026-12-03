@@ -1,0 +1,24 @@
+# KG Comparison Experiment Configuration
+
+# Input paths
+source_triples_dir: "data/kg_extraction_all_v2"
+# answers_dir defaults to source_triples_dir (expected_answer_<id>.txt files live
+# alongside claim_<id>.txt there); set answers_dir explicitly to override.
+matched_triples_dir: "data/averitec_matched_triples_v2"
+
+# human_eval.csv lives here, not inside output_dir (the default lookup location) —
+# override explicitly since output_dir varies per run/rerun.
+human_eval_file: "src/pipeline/m3_fact_check/human_eval.csv"
+
+# Output path
+output_dir: "claim_verifier_with_triple_analysis_lib/llama/experiment_evidence_results_fever_187"
+
+# Topics to process
+# Can be a range (e.g., "0-5") or a list (e.g., "0,1,2,3")
+topics: "0-187"  # Starting with a smaller set for testing
+
+
+#llm_name: "gpt-4.1"
+
+# Maximum number of triples to process per claim (for testing purposes)
+max_triples: 450  # Using a smaller number for faster testing

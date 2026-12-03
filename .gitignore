@@ -1,0 +1,22 @@
+# secrets
+.env
+.envrc
+*.env
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# experiment outputs and caches (released separately)
+results/
+data/
+llm_validator/demo/cache/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/

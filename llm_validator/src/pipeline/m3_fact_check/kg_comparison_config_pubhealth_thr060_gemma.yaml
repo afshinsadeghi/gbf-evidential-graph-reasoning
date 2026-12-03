@@ -1,0 +1,8 @@
+source_triples_dir: "data/PUBHEALTH/out_kg"
+matched_triples_dir: "data/paper_v2_out_kg_pubhealth_emb_thr060"
+human_eval_file: "data/PUBHEALTH/pubhealth_test_human_eval.csv"
+output_dir: "results/scores_averitec_thr060_gemma/pubhealth"
+topics: "0-1233"
+llm_name: "gemma"
+max_triples: 140
+filter_relevant_triples_by_nli: false

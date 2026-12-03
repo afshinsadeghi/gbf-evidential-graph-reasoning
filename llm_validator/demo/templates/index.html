@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidential Graph Reasoning</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">EGR</div>
+      <div class="brand-text">
+        <div class="brand-title">Evidential Graph Reasoning</div>
+        <div class="brand-sub">Belief-function fusion demo</div>
+      </div>
+    </div>
+
+    <form method="post" class="query">
+      <div class="field">
+        <label for="claim">Claim</label>
+        <textarea id="claim" name="claim" rows="2" required
+                  placeholder="e.g. Pluto is a planet.">{{ claim or '' }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="evidence">Evidence</label>
+        <textarea id="evidence" name="evidence" rows="12" required
+                  placeholder="Paste one or more paragraphs of evidence…">{{ evidence or '' }}</textarea>
+      </div>
+
+      <div class="field field-inline">
+        <label for="tau">τ (entity-match similarity)</label>
+        <input id="tau" name="tau" type="number" step="0.01" min="0" max="1"
+               value="{{ '%.2f'|format(tau or 0.60) }}">
+      </div>
+
+      <div class="controls">
+        <label class="check">
+          <input type="checkbox" name="no_cache" value="1">
+          <span>Skip cache</span>
+        </label>
+        <button type="submit">Check claim →</button>
+      </div>
+
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </form>
+
+    <div class="footnote">
+      Reasoning by <code>hgbf_dst.py</code>. Cache: <code>demo/cache/</code>.
+    </div>
+  </aside>
+
+  <main class="content">
+    {% if not result and not error %}
+      <div class="empty">
+        <div class="empty-glyph">◇</div>
+        <h2>Enter a claim and evidence</h2>
+        <p>The reasoner will extract a knowledge graph from the evidence, score
+           each triple's polarity, group related triples into compound patterns,
+           and return a verdict with the belief masses that justify it.</p>
+      </div>
+
+    {% elif result %}
+      <!-- ── Verdict panel ────────────────────────────────────────────── -->
+      <section class="panel verdict-panel">
+        <div class="verdict-header">
+          <div>
+            <div class="claim-echo">Claim: <em>{{ result.claim or claim }}</em></div>
+            <div class="verdict-line">
+              <span class="verdict-pill verdict-{{ result.verdict_label|lower|replace(' ', '-')|replace('/', '-') }}">
+                {{ result.verdict_label }}
+              </span>
+              {% if result.cached %}<span class="cached-badge">cached</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="mass-grid">
+            {% set mc = (result.mass.m_C or 0)|float %}
+            {% set mr = (result.mass.m_R or 0)|float %}
+            {% set mt = (result.mass.m_theta or 0)|float %}
+            <div class="mass-cell">
+              <div class="mass-label">m(C)</div>
+              <div class="mass-value">{{ '%.3f'|format(mc) }}</div>
+              <div class="mass-bar"><div style="width:{{ (mc*100)|round(1) }}%"></div></div>
+            </div>
+            <div class="mass-cell">
+              <div class="mass-label">m(R)</div>
+              <div class="mass-value">{{ '%.3f'|format(mr) }}</div>
+              <div class="mass-bar rej"><div style="width:{{ (mr*100)|round(1) }}%"></div></div>
+            </div>
+            <div class="mass-cell">
+              <div class="mass-label">m(Θ)</div>
+              <div class="mass-value">{{ '%.3f'|format(mt) }}</div>
+              <div class="mass-bar nei"><div style="width:{{ (mt*100)|round(1) }}%"></div></div>
+            </div>
+          </div>
+        </div>
+        {% if result.note %}<div class="note">{{ result.note }}</div>{% endif %}
+
+        {% if result.retrieval %}
+        <div class="retrieval">
+          <div class="ret-cell">
+            <div class="ret-label">τ</div>
+            <div class="ret-value">{{ '%.2f'|format(result.retrieval.tau) }}</div>
+          </div>
+          <div class="ret-cell">
+            <div class="ret-label">Claim KG</div>
+            <div class="ret-value">{{ result.retrieval.n_claim }}</div>
+          </div>
+          <div class="ret-cell">
+            <div class="ret-label">Evidence KG</div>
+            <div class="ret-value">{{ result.retrieval.n_evidence }}</div>
+          </div>
+          <div class="ret-cell">
+            <div class="ret-label">Matched</div>
+            <div class="ret-value">{{ result.retrieval.n_matched }}</div>
+          </div>
+          <div class="ret-cell">
+            <div class="ret-label">Steiner-pruned</div>
+            <div class="ret-value">{{ result.retrieval.n_pruned }}</div>
+          </div>
+        </div>
+        {% endif %}
+      </section>
+
+      <!-- ── Scored triples panel ─────────────────────────────────────── -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Scored triples <small>(after Steiner pruning)</small></h3>
+          <span class="count">{{ result.triples|length }}</span>
+        </div>
+        <div class="triples-list">
+          {% for t in result.triples %}
+            {% set pol = (t.polarity or 'NEUTRAL')|upper %}
+            {% set cls = 'neu' %}
+            {% if 'SUPPORT' in pol %}{% set cls = 'sup' %}{% endif %}
+            {% if 'REFUT'  in pol %}{% set cls = 'ref' %}{% endif %}
+            <div class="triple {{ cls }}">
+              <div class="triple-index">{{ loop.index }}</div>
+              <div class="triple-body">
+                <div class="triple-spo">
+                  <span class="spo-s">{{ t.subject|replace('_', ' ') }}</span>
+                  <span class="spo-p">{{ t.predicate|replace('_', ' ') }}</span>
+                  <span class="spo-o">{{ t.object|replace('_', ' ') }}</span>
+                </div>
+                <div class="triple-meta">
+                  <span class="chip chip-e">E = {{ t.score }}</span>
+                  <span class="chip chip-w">W = {{ '%.2f'|format((t.strength or 0)|float) }}</span>
+                  <span class="chip chip-pol">{{ pol|replace('_', ' ')|title }}</span>
+                </div>
+                {% if t.reasoning %}
+                <div class="triple-reason">{{ t.reasoning }}</div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- ── Compounds panel ──────────────────────────────────────────── -->
+      {% if result.compounds %}
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Compound patterns</h3>
+          <span class="count">{{ result.compounds|length }}</span>
+        </div>
+        <div class="compounds-list">
+          {% for c in result.compounds %}
+          <div class="compound compound-{{ c.type }}">
+            <div class="compound-head">
+              <span class="compound-type">{{ c.type|replace('_', ' ') }}</span>
+              <span class="compound-hint hint-{{ c.polarity_hint }}">{{ c.polarity_hint }}</span>
+            </div>
+            <div class="compound-body">
+              <div class="compound-line">
+                <span class="k">children</span>
+                <span class="v">{{ c.children|join(', ') }}</span>
+              </div>
+              <div class="compound-line">
+                <span class="k">E, W, γ</span>
+                <span class="v">{{ c.score }} · {{ '%.2f'|format((c.strength or 0)|float) }} · {{ '%.2f'|format((c.confidence or 0)|float) }}</span>
+              </div>
+              {% if c.rationale %}
+              <div class="compound-line">
+                <span class="k">rationale</span>
+                <span class="v rationale">{{ c.rationale }}</span>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    {% endif %}
+  </main>
+</div>
+
+</body>
+</html>
