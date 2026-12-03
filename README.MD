@@ -3,7 +3,7 @@
 Code for the EACL 2027 paper **"Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples"** (Afshin Sadeghi, Sebastian Schmidt, Sujan Sai Gannamaneni, Michael Mock; Fraunhofer IAIS).
 
 🔗 Repository: <https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning>  
-📊 Data: <https://huggingface.co/datasets/afshinsadeghi/gbf-evidential-graph-reasoning-kgs>  
+📊 Data: <https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs>  
 📁 Full documentation: **[llm_validator/README.md](llm_validator/README.md)**
 
 ## Summary
