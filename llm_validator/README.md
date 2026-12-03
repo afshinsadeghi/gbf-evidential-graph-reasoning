@@ -119,7 +119,7 @@ gemma = LLMCaller(profile="GEMMA")              # use the LLM_GEMMA_* settings
 
 ### Released knowledge graphs and run outputs
 
-Hugging Face dataset: <https://huggingface.co/datasets/afshinsadeghi/gbf-evidential-graph-reasoning-kgs>
+Hugging Face dataset: <https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs>
 
 | Set | Extractor | Claims | Unpacks to |
 |---|---|---|---|

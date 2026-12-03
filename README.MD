@@ -35,7 +35,7 @@ See [llm_validator/demo/README.md](llm_validator/demo/README.md).
 
 ## Data
 
-The extracted knowledge graphs (AVeriTeC and PubHealth with GPT-4.1, plus an AVeriTeC subset with Qwen3.5-397B) and all run outputs are released as a Hugging Face dataset: <https://huggingface.co/datasets/afshinsadeghi/gbf-evidential-graph-reasoning-kgs>. Download and unpack them into the expected folders with:
+The extracted knowledge graphs (AVeriTeC and PubHealth with GPT-4.1, plus an AVeriTeC subset with Qwen3.5-397B) and all run outputs are released as a Hugging Face dataset: <https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs>. Download and unpack them into the expected folders with:
 
 ```bash
 cd llm_validator

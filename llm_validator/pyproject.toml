@@ -61,7 +61,7 @@ dev = [
 Homepage = "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning"
 Repository = "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning"
 Issues = "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning/issues"
-Dataset = "https://huggingface.co/datasets/afshinsadeghi/gbf-evidential-graph-reasoning-kgs"
+Dataset = "https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs"
 
 [tool.setuptools]
 py-modules = []

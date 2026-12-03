@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Download the released knowledge graphs and run outputs from Hugging Face
-(https://huggingface.co/datasets/afshinsadeghi/gbf-evidential-graph-reasoning-kgs) and
+(https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs) and
 unpack them into llm_validator/ (data/, results/, evaluation_scripts/kappa_refute_csvs_*/).
 
     python scripts/download_data.py                     # paper sets: GPT-4.1 graphs + run outputs
@@ -22,7 +22,7 @@ import hashlib
 import os
 import tarfile
 
-DATASET_REPO = os.environ.get("EGR_DATASET_REPO", "afshinsadeghi/gbf-evidential-graph-reasoning-kgs")
+DATASET_REPO = os.environ.get("EGR_DATASET_REPO", "afshinsadeghi/evidential-graph-reasoning-kgs")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # llm_validator/
 
 SETS = {
