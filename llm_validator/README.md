@@ -236,7 +236,7 @@ Code: Apache License 2.0 (see [LICENSE](LICENSE)). Data derived from AVeriTeC: C
 @inproceedings{sadeghi2027evidential,
   title     = {Evidential Graph Reasoning for {LLM} Factuality: A Belief-Function Fusion of Retrieved Triples},
   author    = {Sadeghi, Afshin and Schmidt, Sebastian and Gannamaneni, Sujan Sai and Mock, Michael},
-  booktitle = {Proceedings of the 2027 Conference of the European Chapter of the Association for Computational Linguistics (EACL)},
+  booktitle = {Findings of the Association for Computational Linguistics: EACL 2027},
   year      = {2027}
 }
 ```
